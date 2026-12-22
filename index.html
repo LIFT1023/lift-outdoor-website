@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 </head>
 <body>
 
@@ -91,7 +92,7 @@
 
           <!-- Inflatable tents -->
           <article class="product-card">
-            <div class="product-img" style="background-image:url('assets/images/inflatable.jpg')">
+            <div class="product-img" style="background-image:url('assets/images/inflatable/17-2sqm-panoramic-cover.jpg'); background-position: center 45%;">
               <span class="product-tag tag-green">Innovative</span>
             </div>
             <div class="product-body">
@@ -138,6 +139,52 @@
               </ul>
               <a href="#contact" class="text-link">Inquire Now <span aria-hidden="true">→</span></a>
             </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INFLATABLE TENT COLLECTION ============ -->
+    <section class="section collection" id="inflatable-collection">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow dark">Inflatable Tent Series</span>
+          <h2>Explore Our Inflatable Tent Models</h2>
+          <p>Air-beam tents from 4.6 m² to 17.2 m² — click any model to view full specifications and request a quote.</p>
+        </div>
+
+        <div class="collection-grid">
+          <article class="model-card" data-full="assets/images/inflatable/17-2sqm-panoramic-full.jpg" data-title="17.2 m² Panoramic Inflatable Tent (FX-2137)">
+            <div class="model-img" style="background-image:url('assets/images/inflatable/17-2sqm-panoramic-cover.jpg')"></div>
+            <div class="model-body"><h3>17.2 m² Panoramic Tent</h3><span>FX-2137 · 600D Oxford · 48 kg</span></div>
+          </article>
+          <article class="model-card" data-full="assets/images/inflatable/13-68sqm-double-door-full.jpg" data-title="13.68 m² Double-Door Inflatable Tent">
+            <div class="model-img" style="background-image:url('assets/images/inflatable/13-68sqm-double-door-cover.jpg')"></div>
+            <div class="model-body"><h3>13.68 m² Double-Door Tent</h3><span>Spacious family air-beam tent</span></div>
+          </article>
+          <article class="model-card" data-full="assets/images/inflatable/12sqm-classic-ab-full.jpg" data-title="12 m² Classic Double-Door AB Tent">
+            <div class="model-img" style="background-image:url('assets/images/inflatable/12sqm-classic-ab-cover.jpg')"></div>
+            <div class="model-body"><h3>12 m² Classic AB Tent</h3><span>Double-door · Classic series</span></div>
+          </article>
+          <article class="model-card" data-full="assets/images/inflatable/8sqm-dual-door-skylight-full.jpg" data-title="8 m² Dual-Door Skylight Inflatable Tent">
+            <div class="model-img" style="background-image:url('assets/images/inflatable/8sqm-dual-door-skylight-cover.jpg')"></div>
+            <div class="model-body"><h3>8 m² Skylight Tent</h3><span>Dual doors · Roof skylight</span></div>
+          </article>
+          <article class="model-card" data-full="assets/images/inflatable/star-villa-6-6sqm-full.jpg" data-title="Star Villa 6.6 m² Inflatable Tent">
+            <div class="model-img" style="background-image:url('assets/images/inflatable/star-villa-6-6sqm-cover.jpg')"></div>
+            <div class="model-body"><h3>Star Villa 6.6 m² Tent</h3><span>Compact glamping design</span></div>
+          </article>
+          <article class="model-card" data-full="assets/images/inflatable/space-capsule-full.jpg" data-title="Space Capsule Inflatable Tent">
+            <div class="model-img" style="background-image:url('assets/images/inflatable/space-capsule-cover.jpg')"></div>
+            <div class="model-body"><h3>Space Capsule Tent</h3><span>350 × 300 × 220 cm · 40 kg</span></div>
+          </article>
+          <article class="model-card" data-full="assets/images/inflatable/with-awning-full.jpg" data-title="Inflatable Tent with Awning">
+            <div class="model-img" style="background-image:url('assets/images/inflatable/with-awning-cover.jpg')"></div>
+            <div class="model-body"><h3>Tent with Awning</h3><span>300 × 220 × 190 cm · 16 kg</span></div>
+          </article>
+          <article class="model-card" data-full="assets/images/inflatable/4-6sqm-lightweight-full.jpg" data-title="4.6 m² Lightweight Inflatable Tent">
+            <div class="model-img" style="background-image:url('assets/images/inflatable/4-6sqm-lightweight-cover.jpg')"></div>
+            <div class="model-body"><h3>4.6 m² Lightweight Tent</h3><span>Ultra-portable air-beam tent</span></div>
           </article>
         </div>
       </div>
@@ -369,6 +416,19 @@
       <p>Designed for the great outdoors.</p>
     </div>
   </footer>
+
+  <!-- Model Spec Lightbox -->
+  <div class="lightbox" id="modelLightbox" hidden role="dialog" aria-modal="true" aria-label="Product specifications">
+    <div class="lightbox-backdrop" data-close></div>
+    <div class="lightbox-panel">
+      <button class="lightbox-close" data-close aria-label="Close">&times;</button>
+      <h3 id="lightboxTitle"></h3>
+      <img id="lightboxImg" src="" alt="Product specifications">
+      <div class="lightbox-actions">
+        <a href="#contact" class="btn btn-primary btn-sm" data-close>Inquire About This Model →</a>
+      </div>
+    </div>
+  </div>
 
   <!-- Floating WhatsApp -->
   <a class="floating-wa" id="floatingWa" href="https://wa.me/8613800000000" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
