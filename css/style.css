@@ -124,6 +124,36 @@ ul { list-style: none; }
 .text-link span { transition: transform .2s; display: inline-block; }
 .text-link:hover span { transform: translateX(4px); }
 
+/* ---------- Inflatable Tents — Model Lineup ---------- */
+.inflatable-zone { margin-top: 60px; padding-top: 48px; border-top: 1px solid var(--line); }
+.zone-head { text-align: center; max-width: 640px; margin: 0 auto 42px; }
+.zone-head h3 { font-family: var(--font-display); font-size: clamp(24px, 3vw, 32px); color: var(--green-900); margin-bottom: 10px; }
+.zone-head p { color: var(--ink-soft); font-size: 15px; margin: 0; }
+.zone-group { margin-bottom: 38px; }
+.zone-group:last-child { margin-bottom: 0; }
+.zone-group-title { display: flex; align-items: center; gap: 12px; font-family: var(--font-display); font-size: 17px; color: var(--green-900); margin-bottom: 18px; }
+.zone-group-title span { display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--green-700); color: #fff; border-radius: 50%; font-size: 12px; font-weight: 700; }
+.zone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.zone-card { background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); cursor: pointer; transition: transform .25s, box-shadow .25s; }
+.zone-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.zone-img { height: 210px; background-size: cover; background-position: center top; }
+.zone-label { padding: 14px 18px 16px; }
+.zone-label strong { display: block; font-family: var(--font-display); font-size: 15px; color: var(--green-900); margin-bottom: 3px; }
+.zone-label span { font-size: 12px; color: var(--ink-soft); }
+.zone-card::after { content: "View Spec Sheet →"; display: block; padding: 0 18px 15px; font-size: 12px; font-weight: 700; color: var(--orange); }
+
+/* ---------- Lightbox ---------- */
+.lightbox { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 24px; }
+.lightbox[hidden] { display: none; }
+.lightbox-backdrop { position: absolute; inset: 0; background: rgba(12, 26, 19, .82); backdrop-filter: blur(4px); }
+.lightbox-panel { position: relative; z-index: 2; background: #fff; border-radius: var(--radius); padding: 24px; max-width: 620px; width: 100%; max-height: 92vh; overflow-y: auto; box-shadow: 0 24px 70px rgba(0,0,0,.4); }
+.lightbox-close { position: absolute; top: 12px; right: 16px; background: none; border: 0; font-size: 32px; line-height: 1; color: var(--ink-soft); cursor: pointer; }
+.lightbox-close:hover { color: var(--orange); }
+.lightbox-panel h3 { font-family: var(--font-display); font-size: 20px; color: var(--green-900); padding-right: 40px; margin-bottom: 14px; }
+.lightbox-panel img { width: 100%; border-radius: 8px; display: block; }
+.lightbox-actions { margin-top: 18px; text-align: center; }
+body.lightbox-open { overflow: hidden; }
+
 /* ---------- Why Us ---------- */
 .why-us { background: #fff; }
 .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
@@ -209,7 +239,7 @@ ul { list-style: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
-  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .product-grid, .zone-grid { grid-template-columns: repeat(2, 1fr); }
   .why-grid { gap: 40px; }
   .footer-main { grid-template-columns: 1fr 1fr; }
 }
@@ -227,7 +257,7 @@ ul { list-style: none; }
   .section { padding: 70px 0; }
   .hero-trust { gap: 20px; flex-wrap: wrap; }
   .trust-num { font-size: 24px; }
-  .product-grid { grid-template-columns: 1fr; }
+  .product-grid, .zone-grid { grid-template-columns: 1fr; }
   .product-img { height: 240px; }
   .factory-stats { grid-template-columns: repeat(2, 1fr); gap: 28px; }
   .form-row { grid-template-columns: 1fr; gap: 0; }

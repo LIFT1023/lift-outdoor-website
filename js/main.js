@@ -117,6 +117,34 @@
     });
   }
 
+  /* ---------- Inflatable model spec lightbox ---------- */
+  var lightbox = document.getElementById('modelLightbox');
+  if (lightbox) {
+    var lbImg = document.getElementById('lightboxImg');
+    var lbTitle = document.getElementById('lightboxTitle');
+    document.querySelectorAll('.zone-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        lbTitle.textContent = card.getAttribute('data-title') || '';
+        lbImg.src = card.getAttribute('data-full') || '';
+        lbImg.alt = lbTitle.textContent;
+        lightbox.hidden = false;
+        document.body.classList.add('lightbox-open');
+      });
+    });
+    lightbox.querySelectorAll('[data-close]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        lightbox.hidden = true;
+        document.body.classList.remove('lightbox-open');
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !lightbox.hidden) {
+        lightbox.hidden = true;
+        document.body.classList.remove('lightbox-open');
+      }
+    });
+  }
+
   /* ---------- Footer year ---------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
