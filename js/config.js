@@ -3,7 +3,7 @@
    ============================================================ */
 window.SITE_CONFIG = {
   // 品牌名称（页眉、页脚、标题自动使用）
-  brandName: "CAMPORA",
+  brandName: "CHANGZHOU LIFT TECHNOLOGY",
 
   // 询盘接收邮箱 —— 重要！请改成你自己的邮箱
   // FormSubmit.co 会把表单内容发送到这个邮箱（首次提交需在邮箱里点一次确认链接）

@@ -1,5 +1,5 @@
 /* ============================================================
-   CAMPORA — Outdoor Gear Site Styles
+   CHANGZHOU LIFT TECHNOLOGY — Outdoor Gear Site Styles
    ============================================================ */
 :root {
   --green-900: #14261f;
@@ -79,10 +79,10 @@ ul { list-style: none; }
 .brand-logo { display: block; height: 44px; width: auto; object-fit: contain; background: #f7f6fb; border-radius: 8px; padding: 2px; transition: height .3s ease; }
 .site-header.scrolled .brand-logo { height: 36px; }
 .brand-logo-footer { height: 46px; }
-.brand-name { font-family: var(--font-display); font-size: 21px; font-weight: 800; letter-spacing: 1px; }
+.brand-name { font-family: var(--font-display); font-size: 16px; font-weight: 800; letter-spacing: .4px; white-space: nowrap; }
 @media (max-width: 640px) {
   .brand-logo, .brand-logo-footer { height: 36px; }
-  .brand-name { font-size: 18px; }
+  .brand-name { font-size: 12px; letter-spacing: .2px; }
 }
 .main-nav { display: flex; align-items: center; gap: 32px; margin-left: auto; }
 .main-nav a { color: rgba(255,255,255,.9); font-size: 14px; font-weight: 500; transition: color .2s; }

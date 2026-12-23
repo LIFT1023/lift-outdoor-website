@@ -1,5 +1,5 @@
 /* ============================================================
-   CAMPORA — Site Interactions
+   CHANGZHOU LIFT TECHNOLOGY — Site Interactions
    ============================================================ */
 (function () {
   'use strict';
