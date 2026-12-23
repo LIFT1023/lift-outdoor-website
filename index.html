@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261223c">
+  <link rel="stylesheet" href="css/style.css?v=20261223d">
   <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 </head>
 <body>
@@ -466,13 +466,12 @@
           <p>See how our skilled team turns raw materials into gear you can trust — from cutting and stitching to final inspection.</p>
         </div>
 
-        <!-- VIDEO PLACEHOLDER — 把下面的按钮链接替换成你的工厂视频 URL 或本地视频文件 -->
-        <a class="video-play" href="#" id="videoPlay" aria-label="Play factory video">
+        <button type="button" class="video-play" id="videoPlay" aria-label="Play factory video">
           <span class="play-circle" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
           </span>
           <span class="play-label">Watch Our Factory Video</span>
-        </a>
+        </button>
 
         <div class="factory-stats">
           <div class="fstat"><span class="fstat-num" data-stat="area">12,000 m²</span><span class="fstat-label">Production Facility</span></div>
@@ -648,12 +647,21 @@
     </div>
   </div>
 
+  <!-- Factory Video Modal -->
+  <div class="lightbox" id="videoLightbox" hidden role="dialog" aria-modal="true" aria-label="Factory video">
+    <div class="lightbox-backdrop" data-close></div>
+    <div class="lightbox-panel video-panel">
+      <button class="lightbox-close" data-close aria-label="Close">&times;</button>
+      <video id="factoryVideo" controls playsinline preload="metadata" poster="assets/images/factory.jpg" src="assets/videos/factory-video.mp4?v=20261223"></video>
+    </div>
+  </div>
+
   <!-- Floating WhatsApp -->
   <a class="floating-wa" id="floatingWa" href="https://wa.me/8613800000000" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
     <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.17c-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37s-1.05 1.03-1.05 2.5 1.07 2.9 1.22 3.1c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.5 2 2.1 6.4 2.1 11.94c0 1.75.46 3.46 1.33 4.96L2 22l5.26-1.38a9.9 9.9 0 0 0 4.78 1.22c5.54 0 10.44-4.4 10.44-9.94C22.49 6.4 18.09 2 12.55 2h-.51zm0 18.13a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.36c0-4.53 3.69-8.21 8.23-8.21 2.2 0 4.27.86 5.82 2.41a8.16 8.16 0 0 1 2.4 5.81c0 4.53-3.69 8.2-8.22 8.2z"/></svg>
   </a>
 
   <script src="js/config.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261223"></script>
 </body>
 </html>

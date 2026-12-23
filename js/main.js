@@ -145,6 +145,30 @@
     });
   }
 
+  /* ---------- Factory video modal ---------- */
+  var videoBtn = document.getElementById('videoPlay');
+  var videoModal = document.getElementById('videoLightbox');
+  var factoryVideo = document.getElementById('factoryVideo');
+  if (videoBtn && videoModal && factoryVideo) {
+    videoBtn.addEventListener('click', function () {
+      videoModal.hidden = false;
+      document.body.classList.add('lightbox-open');
+      var p = factoryVideo.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    });
+    function closeVideo() {
+      factoryVideo.pause();
+      videoModal.hidden = true;
+      document.body.classList.remove('lightbox-open');
+    }
+    videoModal.querySelectorAll('[data-close]').forEach(function (el) {
+      el.addEventListener('click', closeVideo);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !videoModal.hidden) closeVideo();
+    });
+  }
+
   /* ---------- Footer year ---------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
