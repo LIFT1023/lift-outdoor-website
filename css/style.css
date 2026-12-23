@@ -138,6 +138,8 @@ ul { list-style: none; }
 .zone-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
 .zone-img { height: 210px; background-size: cover; background-position: center top; }
 .zone-img-contain { background-size: contain; background-color: #fff; background-position: center; }
+.zone-card-wide { grid-column: 1 / -1; }
+.zone-card-wide .zone-img { height: 280px; }
 .zone-label { padding: 14px 18px 16px; }
 .zone-label strong { display: block; font-family: var(--font-display); font-size: 15px; color: var(--green-900); margin-bottom: 3px; }
 .zone-label span { font-size: 12px; color: var(--ink-soft); }
