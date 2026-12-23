@@ -145,12 +145,19 @@
     });
   }
 
-  /* ---------- Factory video modal ---------- */
+  /* ---------- Factory video (inline + sound modal) ---------- */
+  var embedVideo = document.getElementById('factoryVideoEmbed');
+  if (embedVideo) {
+    embedVideo.muted = true;
+    var ep = embedVideo.play();
+    if (ep && typeof ep.catch === 'function') ep.catch(function () {});
+  }
   var videoBtn = document.getElementById('videoPlay');
   var videoModal = document.getElementById('videoLightbox');
   var factoryVideo = document.getElementById('factoryVideo');
   if (videoBtn && videoModal && factoryVideo) {
     videoBtn.addEventListener('click', function () {
+      if (embedVideo) embedVideo.pause();
       videoModal.hidden = false;
       document.body.classList.add('lightbox-open');
       var p = factoryVideo.play();
@@ -160,6 +167,10 @@
       factoryVideo.pause();
       videoModal.hidden = true;
       document.body.classList.remove('lightbox-open');
+      if (embedVideo) {
+        var rp = embedVideo.play();
+        if (rp && typeof rp.catch === 'function') rp.catch(function () {});
+      }
     }
     videoModal.querySelectorAll('[data-close]').forEach(function (el) {
       el.addEventListener('click', closeVideo);

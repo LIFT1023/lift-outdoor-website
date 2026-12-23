@@ -182,6 +182,8 @@ body.lightbox-open { overflow: hidden; }
 .factory-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .factory-overlay { position: absolute; inset: 0; background: linear-gradient(rgba(12,28,20,.92), rgba(12,28,20,.9)); }
 .factory-content { position: relative; z-index: 2; }
+.factory-video-embed { display: flex; justify-content: center; margin: 4px 0 28px; }
+.factory-video-embed video { width: 100%; max-width: 380px; max-height: 62vh; border-radius: 14px; box-shadow: 0 20px 55px rgba(0, 0, 0, .45); background: #000; }
 .video-play { display: inline-flex; flex-direction: column; align-items: center; gap: 16px; margin: 10px 0 56px; background: none; border: 0; cursor: pointer; font: inherit; }
 .play-circle { width: 78px; height: 78px; border-radius: 50%; background: var(--orange); color: #fff; display: grid; place-items: center; transition: transform .25s, box-shadow .25s; box-shadow: 0 0 0 8px rgba(232,121,43,.2); }
 .video-play:hover .play-circle { transform: scale(1.08); box-shadow: 0 0 0 14px rgba(232,121,43,.25); }

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261223d">
+  <link rel="stylesheet" href="css/style.css?v=20261223e">
   <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 </head>
 <body>
@@ -466,11 +466,15 @@
           <p>See how our skilled team turns raw materials into gear you can trust — from cutting and stitching to final inspection.</p>
         </div>
 
-        <button type="button" class="video-play" id="videoPlay" aria-label="Play factory video">
+        <div class="factory-video-embed">
+          <video id="factoryVideoEmbed" src="assets/videos/factory-video.mp4?v=20261223" controls autoplay muted loop playsinline preload="metadata" poster="assets/images/factory.jpg" aria-label="Factory production video"></video>
+        </div>
+
+        <button type="button" class="video-play" id="videoPlay" aria-label="Watch factory video with sound">
           <span class="play-circle" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
           </span>
-          <span class="play-label">Watch Our Factory Video</span>
+          <span class="play-label">Watch With Sound</span>
         </button>
 
         <div class="factory-stats">
@@ -662,6 +666,6 @@
   </a>
 
   <script src="js/config.js"></script>
-  <script src="js/main.js?v=20261223"></script>
+  <script src="js/main.js?v=20261223b"></script>
 </body>
 </html>
