@@ -12,7 +12,7 @@ window.SITE_CONFIG = {
   // 联系信息
   email: "zna88835@gmail.com",
   phone: "+86 13584304360",
-  whatsapp: "", // 留空则不显示 WhatsApp 按钮（只填数字，不要 + 和空格）
+  whatsapp: "8613584304360", // 留空则不显示 WhatsApp 按钮（只填数字，不要 + 和空格）
   address: "Changzhou, Jiangsu, China",
 
   // 工厂数据（展示在 Factory 区块）
