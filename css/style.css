@@ -144,6 +144,7 @@ ul { list-style: none; }
 .zone-card { background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); cursor: pointer; transition: transform .25s, box-shadow .25s; }
 .zone-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
 .zone-img, .zone-img-contain { height: 240px; background-size: contain; background-color: #fff; background-position: center; background-repeat: no-repeat; }
+.zone-img-tent { height: auto; aspect-ratio: 5 / 4; background-size: cover; background-position: center; background-repeat: no-repeat; }
 .zone-card-wide { grid-column: 1 / -1; }
 .zone-card-wide .zone-img { height: 280px; }
 .zone-label { padding: 14px 18px 16px; }
