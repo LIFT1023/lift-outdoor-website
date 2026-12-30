@@ -27,10 +27,12 @@
     }
   });
 
-  // Inquiry form action email
-  if (C.inquiryEmail) {
-    var form = document.getElementById('inquiryForm');
-    if (form) form.action = 'https://formsubmit.co/' + C.inquiryEmail;
+  // Inquiry form (WhatsApp handoff)
+  var form = document.getElementById('inquiryForm');
+  var waInquiryLink = document.getElementById('waInquiryLink');
+  var mailInquiryLink = document.getElementById('mailInquiryLink');
+  if (C.whatsapp) {
+    if (waInquiryLink) waInquiryLink.href = 'https://wa.me/' + C.whatsapp;
   }
 
   // WhatsApp links (hidden if empty)
@@ -79,67 +81,52 @@
     });
   }
 
-  /* ---------- Inquiry form (FormSubmit AJAX) ---------- */
+  /* ---------- Inquiry form (WhatsApp handoff, no third-party relay) ---------- */
   if (form) {
-    function showFormFallback() {
-      var old = document.getElementById('formFallback');
-      if (old) old.remove();
-      var waHref = C.whatsapp ? 'https://wa.me/' + C.whatsapp : '';
-      var mail = C.email || C.inquiryEmail || '';
-      var box = document.createElement('div');
-      box.id = 'formFallback';
-      box.setAttribute('role', 'alert');
-      box.style.cssText = 'margin-top:16px;padding:18px 20px;border:1px solid #e6d9c5;border-left:4px solid #e07a1f;border-radius:10px;background:#fff9f0;text-align:left;';
-      box.innerHTML =
-        '<strong style="display:block;font-family:var(--font-display);font-size:17px;color:#1c3b2e;margin-bottom:6px;">Unable to send right now</strong>' +
-        '<p style="font-size:13px;line-height:1.6;color:#4a5b52;margin:0 0 14px;">Our online inquiry form is temporarily unavailable. Please contact us directly — we usually reply within 24 hours.</p>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
-        (waHref ? '<a href="' + waHref + '" target="_blank" rel="noopener" style="display:inline-block;padding:11px 20px;border-radius:6px;background:#25d366;color:#fff;font-size:14px;font-weight:700;text-decoration:none;">Chat on WhatsApp</a>' : '') +
-        (mail ? '<a href="mailto:' + mail + '" style="display:inline-block;padding:11px 20px;border-radius:6px;border:1px solid #1c3b2e;color:#1c3b2e;font-size:14px;font-weight:700;text-decoration:none;">Email ' + mail + '</a>' : '') +
-        '</div>';
-      form.parentNode.insertBefore(box, form.nextSibling);
+    function fieldVal(id) {
+      var el = document.getElementById(id);
+      return el ? String(el.value || '').trim() : '';
     }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var btn = form.querySelector('button[type="submit"]');
-      var original = btn.innerHTML;
-      btn.disabled = true;
-      btn.textContent = 'Sending...';
-      var old = document.getElementById('formFallback');
-      if (old) old.remove();
+      var name = fieldVal('name');
+      var email = fieldVal('email');
+      var product = fieldVal('product');
+      var qty = fieldVal('qty');
+      var message = fieldVal('message');
 
-      var opts = {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-      };
-      var controller = null;
-      var timer = null;
-      if ('AbortController' in window) {
-        controller = new AbortController();
-        opts.signal = controller.signal;
-        timer = setTimeout(function () { controller.abort(); }, 15000);
+      var lines = [
+        'Hello CHANGZHOU LIFT TECHNOLOGY,',
+        '',
+        'I would like to send an inquiry from your website:',
+        'Name: ' + (name || '-'),
+        'Email: ' + (email || '-'),
+        'Interested Product: ' + (product || '-'),
+        'Estimated Quantity: ' + (qty || '-'),
+        '',
+        'Message:',
+        message || '-'
+      ];
+      var text = lines.join('\n');
+      var waNum = C.whatsapp || '';
+      var mail = C.email || C.inquiryEmail || '';
+
+      var waUrl = waNum ? 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(text) : '';
+      var mailUrl = mail ? 'mailto:' + mail + '?subject=' + encodeURIComponent('Website Inquiry - ' + (name || 'Customer')) + '&body=' + encodeURIComponent(text) : '';
+
+      if (waInquiryLink) {
+        if (waUrl) { waInquiryLink.href = waUrl; waInquiryLink.hidden = false; }
+        else waInquiryLink.hidden = true;
       }
-
-      fetch(form.action, opts).then(function (res) {
-        if (res.ok) {
-          var prev = document.getElementById('formFallback');
-          if (prev) prev.remove();
-          form.style.display = 'none';
-          var success = document.getElementById('formSuccess');
-          if (success) success.hidden = false;
-        } else {
-          throw new Error('submit failed');
-        }
-      }).catch(function () {
-        // Fallback: show in-page guidance instead of redirecting to a mail client
-        showFormFallback();
-      }).finally(function () {
-        if (timer) clearTimeout(timer);
-        btn.disabled = false;
-        btn.innerHTML = original;
-      });
+      if (mailInquiryLink) {
+        if (mailUrl) { mailInquiryLink.href = mailUrl; mailInquiryLink.hidden = false; }
+        else mailInquiryLink.hidden = true;
+      }
+      var success = document.getElementById('formSuccess');
+      if (success) success.hidden = false;
+      if (waUrl) window.open(waUrl, '_blank', 'noopener');
+      else if (mailUrl) window.location.href = mailUrl;
     });
   }
 
