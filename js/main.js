@@ -81,19 +81,51 @@
 
   /* ---------- Inquiry form (FormSubmit AJAX) ---------- */
   if (form) {
+    function showFormFallback() {
+      var old = document.getElementById('formFallback');
+      if (old) old.remove();
+      var waHref = C.whatsapp ? 'https://wa.me/' + C.whatsapp : '';
+      var mail = C.email || C.inquiryEmail || '';
+      var box = document.createElement('div');
+      box.id = 'formFallback';
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'margin-top:16px;padding:18px 20px;border:1px solid #e6d9c5;border-left:4px solid #e07a1f;border-radius:10px;background:#fff9f0;text-align:left;';
+      box.innerHTML =
+        '<strong style="display:block;font-family:var(--font-display);font-size:17px;color:#1c3b2e;margin-bottom:6px;">Unable to send right now</strong>' +
+        '<p style="font-size:13px;line-height:1.6;color:#4a5b52;margin:0 0 14px;">Our online inquiry form is temporarily unavailable. Please contact us directly — we usually reply within 24 hours.</p>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
+        (waHref ? '<a href="' + waHref + '" target="_blank" rel="noopener" style="display:inline-block;padding:11px 20px;border-radius:6px;background:#25d366;color:#fff;font-size:14px;font-weight:700;text-decoration:none;">Chat on WhatsApp</a>' : '') +
+        (mail ? '<a href="mailto:' + mail + '" style="display:inline-block;padding:11px 20px;border-radius:6px;border:1px solid #1c3b2e;color:#1c3b2e;font-size:14px;font-weight:700;text-decoration:none;">Email ' + mail + '</a>' : '') +
+        '</div>';
+      form.parentNode.insertBefore(box, form.nextSibling);
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var btn = form.querySelector('button[type="submit"]');
       var original = btn.innerHTML;
       btn.disabled = true;
       btn.textContent = 'Sending...';
+      var old = document.getElementById('formFallback');
+      if (old) old.remove();
 
-      fetch(form.action, {
+      var opts = {
         method: 'POST',
         body: new FormData(form),
         headers: { 'Accept': 'application/json' }
-      }).then(function (res) {
+      };
+      var controller = null;
+      var timer = null;
+      if ('AbortController' in window) {
+        controller = new AbortController();
+        opts.signal = controller.signal;
+        timer = setTimeout(function () { controller.abort(); }, 15000);
+      }
+
+      fetch(form.action, opts).then(function (res) {
         if (res.ok) {
+          var prev = document.getElementById('formFallback');
+          if (prev) prev.remove();
           form.style.display = 'none';
           var success = document.getElementById('formSuccess');
           if (success) success.hidden = false;
@@ -101,16 +133,10 @@
           throw new Error('submit failed');
         }
       }).catch(function () {
-        // Fallback: open mail client so no inquiry is lost
-        var subject = 'Website Inquiry - ' + (form.querySelector('#name').value || 'Customer');
-        var body = 'Name: ' + form.querySelector('#name').value + '\n' +
-                   'Email: ' + form.querySelector('#email').value + '\n' +
-                   'Product: ' + form.querySelector('#product').value + '\n' +
-                   'Quantity: ' + form.querySelector('#qty').value + '\n\n' +
-                   'Message:\n' + form.querySelector('#message').value;
-        window.location.href = 'mailto:' + (C.email || C.inquiryEmail) +
-          '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        // Fallback: show in-page guidance instead of redirecting to a mail client
+        showFormFallback();
       }).finally(function () {
+        if (timer) clearTimeout(timer);
         btn.disabled = false;
         btn.innerHTML = original;
       });
